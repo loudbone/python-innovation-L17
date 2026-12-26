@@ -21,7 +21,7 @@ dy = 0  # 移動方向（y）
 # エサ
 foods = [
     {"x":5,"y":5,"color":8,"exists":True},
-    {"x":10,"y":10,"color":10,"exists":True},   
+    # {"x":10,"y":10,"color":10,"exists":True},   
 ]
 # エサの描画
 for food in foods:
@@ -44,7 +44,7 @@ def place_food():
         if (x, y) not in snake:
             food = [
             {"x":x,"y":y,"color":8,"exists":True},
-            {"x":x,"y":y,"color":10,"exists":True},
+            # {"x":x,"y":y,"color":10,"exists":True},
             ]
             break
 
@@ -157,6 +157,7 @@ def draw():
         fx = food["x"]
         fy = food["y"]
         fc = food["color"]
+    pyxel.rect(fx * CELL, fy * CELL, CELL, CELL, fc)
     pyxel.rect(fx * CELL, fy * CELL, CELL, CELL, fc)
     pyxel.text(5,5,f"score:{score}",7)
     # スネークの描画
