@@ -21,7 +21,7 @@ dy = 0  # 移動方向（y）
 # エサ
 foods = [
     {"x":5,"y":5,"color":8,"exists":True},
-    # {"x":10,"y":10,"color":10,"exists":True},   
+    {"x":10,"y":10,"color":10,"exists":True},   
 ]
 # エサの描画
 for food in foods:
@@ -44,7 +44,7 @@ def place_food():
         if (x, y) not in snake:
             food = [
             {"x":x,"y":y,"color":8,"exists":True},
-            # {"x":x,"y":y,"color":10,"exists":True},
+            {"x":x,"y":y,"color":10,"exists":True},
             ]
             break
 
@@ -64,7 +64,7 @@ def update():
 
     now = time.time()
 
-    # 0.2秒毎に1マス進む
+    # 0.1秒毎に1マス進む
     if now - last_move_time < 0.1:
         return
     
@@ -90,10 +90,13 @@ def update():
 
     # エサを食べたかどうか
     # print(new_x,new_y,food)
-    if (new_x == foods[0]["x"] and new_y == food[0]["y"]):
+    if (new_x == foods[0]["x"] and new_y == foods[0]["y"]):
         # 体を伸ばす
         place_food()
-        score +=5
+        if foods[0]["color"]==8:
+            score += 5
+        else:
+            score += 150    
     else:
         # 何も食べていないので、しっぽを削除して長さを保つ
         snake.pop()
@@ -136,15 +139,15 @@ def update():
             ]
 
 
-    safe_moves = []
+        safe_moves = []
 
-    for nx, ny in moves:
-        if 0 <= nx < GRID_W and 0 <= ny < GRID_H:
-            if (nx, ny) not in snake:
-                safe_moves.append((nx, ny))
+        for nx, ny in moves:
+            if 0 <= nx < GRID_W and 0 <= ny < GRID_H:
+                if (nx, ny) not in snake:
+                    safe_moves.append((nx, ny))
 
-    if safe_moves:
-        food["x"], food["y"] = random.choice(safe_moves)    
+        if safe_moves:
+            food["x"], food["y"] = random.choice(safe_moves)    
 
         
 
@@ -157,8 +160,7 @@ def draw():
         fx = food["x"]
         fy = food["y"]
         fc = food["color"]
-    pyxel.rect(fx * CELL, fy * CELL, CELL, CELL, fc)
-    pyxel.rect(fx * CELL, fy * CELL, CELL, CELL, fc)
+        pyxel.rect(fx * CELL, fy * CELL, CELL, CELL, fc)
     pyxel.text(5,5,f"score:{score}",7)
     # スネークの描画
     for i, (x, y) in enumerate(snake):
