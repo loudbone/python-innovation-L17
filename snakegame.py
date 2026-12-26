@@ -24,9 +24,10 @@ foods = [
     {"x":10,"y":10,"color":10,"exists":True},   
 ]
 # エサの描画
-fx = foods["x"]
-fy = foods["y"]
-fc = foods["color"]
+for food in foods:
+    fx = food["x"]
+    fy = food["y"]
+    fc = food["color"]
 
 # ゲーム状態
 game_over = False
@@ -89,7 +90,7 @@ def update():
 
     # エサを食べたかどうか
     # print(new_x,new_y,food)
-    if new_x == food["x"] and new_y == food["y"]:
+    if (new_x == foods[0]["x"] and new_y == food[0]["y"]):
         # 体を伸ばす
         place_food()
         score +=5
@@ -100,22 +101,40 @@ def update():
     # if random.randint(1, 10) == 1:
     #     fx = food["x"]
     #     fy = food["y"]
-    fx = foods["x"]
-    fy = foods["y"]
+    for food in foods:
+        fx = food["x"]
+        fy = food["y"]
 
-    moves = [
-        (fx + 1, fy),
-        (fx - 1, fy),
-        (fx, fy + 1),
-        (fx, fy - 1),
-        (fx + 2, fy),
-        (fx, fy + 2),
-        (fx, fy),
-        (fx, fy),
-        (fx, fy),
-        (fx, fy),
-        (fx, fy),
-    ]
+    for food in foods:
+        if food["color"]==8:
+            moves = [
+                (fx + 1, fy),
+                (fx - 1, fy),
+                (fx, fy + 1),
+                (fx, fy - 1),
+                (fx + 2, fy),
+                (fx, fy + 2),
+                (fx, fy),
+                (fx, fy),
+                (fx, fy),
+                (fx, fy),
+                (fx, fy),
+            ]
+        else:
+            moves = [
+                (fx + 2, fy),
+                (fx - 2, fy),
+                (fx, fy + 2),
+                (fx, fy - 2),
+                (fx + 1, fy),
+                (fx, fy + 1),
+                (fx, fy),
+                (fx, fy),
+                (fx, fy),
+                (fx, fy),
+                (fx, fy),
+            ]
+
 
     safe_moves = []
 
@@ -133,9 +152,11 @@ def draw():
     pyxel.cls(0)
 
     # エサの描画
-    fx = foods["x"]
-    fy = foods["y"]
-    fc = foods["color"]
+    
+    for food in foods:
+        fx = food["x"]
+        fy = food["y"]
+        fc = food["color"]
     pyxel.rect(fx * CELL, fy * CELL, CELL, CELL, fc)
     pyxel.text(5,5,f"score:{score}",7)
     # スネークの描画
