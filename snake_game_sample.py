@@ -96,6 +96,8 @@ def draw():
         color = 11 if i == 0 else 7  # 頭だけ色を変える
         pyxel.rect(x * CELL, y * CELL, CELL, CELL, color)
 
+    pyxel.text(0,0,"score:",7)
+
 
 # ゲーム開始
 pyxel.init(W, H, title="Snake Sample")
